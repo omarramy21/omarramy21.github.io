@@ -459,6 +459,7 @@ sun.shadow.camera.near=1; sun.shadow.camera.far=160;
 sun.shadow.bias=-0.0009;
 scene.add(sun); scene.add(sun.target);
 
+const tmpC=new THREE.Color();
 const rand=function(a,b){ return a+Math.random()*(b-a); };
 const pickOne=function(a){ return a[Math.floor(Math.random()*a.length)]; };
 
@@ -594,6 +595,25 @@ const lampHeads=new THREE.InstancedMesh(lampHeadGeo,headMat,LAMPN);
 lampPoles.castShadow=true;
 scene.add(lampPoles); scene.add(lampArms); scene.add(lampHeads);
 
+/* ---------- power poles + wires ---------- */
+const utilPoleGeo=new THREE.CylinderGeometry(0.11,0.15,8.4,7);
+const utilArmGeo=new THREE.BoxGeometry(1.7,0.09,0.09);
+const utilMat=new THREE.MeshLambertMaterial({color:0x8d8577});
+const UTILN=24;
+const utilPoles=new THREE.InstancedMesh(utilPoleGeo,utilMat,UTILN);
+const utilArms=new THREE.InstancedMesh(utilArmGeo,utilMat,UTILN);
+utilPoles.castShadow=true;
+scene.add(utilPoles); scene.add(utilArms);
+const wireMat=new THREE.MeshBasicMaterial({color:0x2a2c30});
+const wireGeo=new THREE.BoxGeometry(0.035,0.035,AHEAD+120);
+[-1,1].forEach(function(sd){
+  [-0.55,0,0.55].forEach(function(off){
+    const w=new THREE.Mesh(wireGeo,wireMat);
+    w.position.set(sd*(ROAD_HALF+2.2)+off,7.9,-(AHEAD+120)/2+30);
+    scene.add(w);
+  });
+});
+
 /* ---------- palms ---------- */
 const trunkGeo=new THREE.CylinderGeometry(0.16,0.26,6.4,7);
 const crownGeo=new THREE.ConeGeometry(2.1,2.4,7);
@@ -632,6 +652,13 @@ for(let i=0;i<BUILD_N;i++){
     const shopName=pickOne(SHOPS).name;
     b.sign=new THREE.Mesh(boxGeo,new THREE.MeshLambertMaterial({map:signTexture(shopName,pickOne(SIGN_BG))}));
     b.sign.scale.set(0.14,1.1,Math.min(b.w*0.7,9));
+    b.neon=null;
+    if(Math.random()<0.45){
+      const nc=pickOne([0xff3b6b,0x28d7ff,0xffd93d,0x7bff8a]);
+      b.neon=new THREE.Mesh(boxGeo,new THREE.MeshLambertMaterial({color:nc,emissive:nc,emissiveIntensity:0.9}));
+      b.neon.scale.set(0.10,0.85,Math.min(b.w*0.5,6));
+      scene.add(b.neon);
+    }
     scene.add(b.sign);
   }
   buildings.push(b);
@@ -663,26 +690,28 @@ for(let i=0;i<KIOSKN;i++){
   counter.position.set(0,1.05,1.05); g.add(counter);
   const sign=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.55,2.0),new THREE.MeshLambertMaterial({color:pickOne(kioskCols)}));
   sign.position.set(-1.05,2.05,0); g.add(sign);
+  const canopy=new THREE.Mesh(new THREE.BoxGeometry(2.9,0.09,2.9),new THREE.MeshLambertMaterial({map:stripeTex,color:0xffffff}));
+  canopy.position.set(0,2.62,0.25); canopy.rotation.x=-0.12; canopy.castShadow=true; g.add(canopy);
   g.userData.off=rand(0,AHEAD); g.userData.side=Math.random()<0.5?-1:1;
   scene.add(g); kiosks.push(g);
 }
 
-/* ---------- people ---------- */
+/* ---------- people (instanced) ---------- */
 const personGeo=new THREE.CapsuleGeometry(0.22,0.85,3,6);
 const headGeo=new THREE.SphereGeometry(0.17,7,6);
-const personMat=new THREE.MeshLambertMaterial({color:0x3b4a63});
-const headMat2=new THREE.MeshLambertMaterial({color:0xc99a72});
 const PEOPLE_N=34;
+const peopleBody=new THREE.InstancedMesh(personGeo,new THREE.MeshLambertMaterial({color:0xffffff}),PEOPLE_N);
+const peopleHead=new THREE.InstancedMesh(headGeo,new THREE.MeshLambertMaterial({color:0xc99a72}),PEOPLE_N);
+peopleBody.castShadow=true; peopleHead.castShadow=true;
+peopleBody.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(PEOPLE_N*3),3);
+scene.add(peopleBody); scene.add(peopleHead);
 const people=[];
+const SHIRT=[0x3b4a63,0x8c3b2f,0x2f5a45,0x6b4a7a,0x9a8b6a,0x30465e];
 for(let i=0;i<PEOPLE_N;i++){
-  const g=new THREE.Group();
-  const body=new THREE.Mesh(personGeo,new THREE.MeshLambertMaterial({color:pickOne([0x3b4a63,0x8c3b2f,0x2f5a45,0x6b4a7a,0x9a8b6a,0x30465e])})); body.position.y=0.75; body.castShadow=true;
-  const head=new THREE.Mesh(headGeo,headMat2); head.position.y=1.45; head.castShadow=true;
-  g.add(body); g.add(head);
-  g.userData.off=rand(0,AHEAD); g.userData.side=Math.random()<0.5?-1:1;
-  g.userData.speed=rand(0.6,1.4);
-  scene.add(g); people.push(g);
+  people.push({off:rand(0,AHEAD),side:Math.random()<0.5?-1:1,sp:rand(0.6,1.4)});
+  tmpC.set(SHIRT[i%SHIRT.length]); peopleBody.setColorAt(i,tmpC);
 }
+if(peopleBody.instanceColor) peopleBody.instanceColor.needsUpdate=true;
 
 /* ---------- traffic ---------- */
 const CAR_TYPES={ car:{w:1.85,h:0.78,l:4.3,cab:1.7}, microbus:{w:2.0,h:1.5,l:5.2,cab:1.9},
@@ -851,6 +880,17 @@ function render(){
   lampArms.instanceMatrix.needsUpdate=true;
   lampHeads.instanceMatrix.needsUpdate=true;
 
+  // power poles
+  for(let i=0;i<UTILN;i++){
+    const sd=(i%2)?1:-1;
+    let o=((i*(AHEAD/UTILN))-(P.pos%(AHEAD/UTILN))+AHEAD*2)%(AHEAD);
+    dummy.position.set(sd*(ROAD_HALF+2.2),4.2,-o); dummy.rotation.set(0,0,0); dummy.scale.set(1,1,1);
+    dummy.updateMatrix(); utilPoles.setMatrixAt(i,dummy.matrix);
+    dummy.position.set(sd*(ROAD_HALF+2.2),8.0,-o);
+    dummy.updateMatrix(); utilArms.setMatrixAt(i,dummy.matrix);
+  }
+  utilPoles.instanceMatrix.needsUpdate=true; utilArms.instanceMatrix.needsUpdate=true;
+
   // palms
   for(let i=0;i<PALMN;i++){
     let o=((i*(AHEAD/PALMN))-(P.pos%(AHEAD/PALMN))+AHEAD*2)%(AHEAD);
@@ -882,6 +922,10 @@ function render(){
       dummy.position.set(b.side*(ROAD_HALF+2.10),fy+0.38,-b.off+b.w*0.12);
       dummy.updateMatrix(); rails.setMatrixAt(bi,dummy.matrix);
     }
+    if(b.neon){
+      b.neon.position.set(b.side*(ROAD_HALF+1.65),Math.min(b.h-2,9.5),-b.off);
+      b.neon.rotation.set(0,Math.PI/2,0);
+    }
     if(b.sign){
       const sy=b.awning?3.75:4.30;
       b.sign.position.set(b.side*(ROAD_HALF+1.72),sy,-b.off);
@@ -899,12 +943,17 @@ function render(){
   }
 
   // people
-  for(const p of people){
-    p.userData.off-=adv*p.userData.speed*0.35;
-    if(p.userData.off<-10) p.userData.off+=AHEAD;
-    p.position.set(p.userData.side*(ROAD_HALF+1.25),0.04,-p.userData.off);
-    p.rotation.y=p.userData.side>0?Math.PI:0;
+  for(let i=0;i<people.length;i++){
+    const p=people[i];
+    p.off-=adv*p.sp*0.35;
+    if(p.off<-10) p.off+=AHEAD;
+    dummy.position.set(p.side*(ROAD_HALF+1.25),0.79,-p.off);
+    dummy.rotation.set(0,p.side>0?Math.PI:0,0); dummy.scale.set(1,1,1);
+    dummy.updateMatrix(); peopleBody.setMatrixAt(i,dummy.matrix);
+    dummy.position.set(p.side*(ROAD_HALF+1.25),1.50,-p.off);
+    dummy.updateMatrix(); peopleHead.setMatrixAt(i,dummy.matrix);
   }
+  peopleBody.instanceMatrix.needsUpdate=true; peopleHead.instanceMatrix.needsUpdate=true;
 
   // traffic
   let ci=0, wi=0, li=0;
@@ -1433,7 +1482,7 @@ window.__game={
       timeLeft:order?Math.round(order.timeLeft):null,
       action:!$('btnAction').classList.contains('hidden'),
       shopBtn:!$('btnShop').classList.contains('hidden'),
-      paused:S.paused,keys:Object.assign({},keys),pos:Math.round(P.pos),dt:lastDt,acc:accel(),
+      calls:renderer.info.render.calls,tris:renderer.info.render.triangles,paused:S.paused,keys:Object.assign({},keys),pos:Math.round(P.pos),dt:lastDt,acc:accel(),
       fuel:Math.round(S.fuel),energy:Math.round(S.energy),
       offers:offers.map(function(o){return {pay:o.pay,shop:o.shop.name,type:o.type,km:+o.km.toFixed(1),limit:o.limit};})};
   },
