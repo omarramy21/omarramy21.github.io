@@ -1,0 +1,26 @@
+name: add-apk-32
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/add-apk-32.yml'
+permissions:
+  contents: write
+jobs:
+  add-apk:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download APK from Drive
+        run: |
+          curl -sSL --retry 3 --max-time 300 -o barmegny-3.2.apk "https://drive.usercontent.google.com/download?id=1nBX43rp1fKaWQjNN5HP0yjq8FQ1Smpy8&export=download&confirm=t"
+          echo "277321959144fa615ab620b19b9504e8  barmegny-3.2.apk" | md5sum -c -
+          ls -l barmegny-3.2.apk
+      - name: Commit APK
+        run: |
+          git config user.name "omarramy21"
+          git config user.email "oramy2128@gmail.com"
+          git add barmegny-3.2.apk
+          git commit -m "Add barmegny 3.2 APK"
+          git push
