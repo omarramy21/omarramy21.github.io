@@ -1,5 +1,5 @@
 /* Service worker: offline shell + safe updates. Bump VERSION to force a refresh. */
-const VERSION = 'v9';
+const VERSION = 'v10';
 const CACHE = 'barmegny-' + VERSION;
 const PRECACHE = [
   '/', '/app.css?v=9', '/app.v2.js?v=9', '/features.v9.js?v=9', '/about.html', '/privacy.html',
@@ -28,6 +28,7 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;            // APIs / CDN: leave to the network
   if (url.pathname.startsWith('/meshwar/')) return;           // separate game page
+  if (url.pathname.startsWith('/kolwahed/')) return;          // separate app with its own service worker
   if (url.pathname.endsWith('.apk')) return;                  // big downloads
   if (url.pathname === '/sw.js' || url.pathname.indexOf('/sw.') === 0) return;
 
