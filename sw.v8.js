@@ -1,5 +1,5 @@
 /* Service worker: offline shell + safe updates. Bump VERSION to force a refresh. */
-const VERSION = 'v8';
+const VERSION = 'v8b';
 const CACHE = 'barmegny-' + VERSION;
 const PRECACHE = [
   '/', '/app.css?v=8', '/app.v2.js?v=8', '/features.v8.js?v=8', '/about.html', '/privacy.html',
@@ -34,7 +34,7 @@ self.addEventListener('fetch', (e) => {
   if (req.mode === 'navigate') {
     // Network first so users always get the latest page; cache is the offline fallback.
     e.respondWith(
-      fetch(req).then((res) => {
+      fetch(req, { cache: 'reload' }).then((res) => {
         if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
         return res;
       }).catch(() =>
