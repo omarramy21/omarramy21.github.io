@@ -1,9 +1,12 @@
 /* Service worker: offline shell + safe updates. Bump VERSION to force a refresh. */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'barmegny-' + VERSION;
 const PRECACHE = [
-  '/', '/app.css?v=4', '/app.js?v=4', '/about.html', '/privacy.html',
-  '/icon.png', '/icon-192.png', '/icon-512.png', '/manifest.webmanifest'
+  '/', '/app.css?v=5', '/app.js?v=5', '/features.js?v=1', '/about.html', '/privacy.html',
+  '/icon.png', '/icon-192.png', '/icon-512.png', '/manifest.webmanifest',
+  '/assets/voice/welcome.mp3', '/assets/voice/correct.mp3', '/assets/voice/close.mp3',
+  '/assets/voice/cheer.mp3', '/assets/voice/codeok.mp3', '/assets/voice/push.mp3',
+  '/assets/voice/intro.mp3', '/assets/voice/levelup.mp3'
 ];
 
 self.addEventListener('install', (e) => {
