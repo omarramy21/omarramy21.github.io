@@ -1693,6 +1693,7 @@ for g in guesses:
               t.lessons.length,
           ),
           n("p", "hook", e.hook),
+          (window.bmVideoBlock ? window.bmVideoBlock(t.id, e.id) : null),
           Q("\u0642\u0641\u0634\u0629 \u0627\u0644\u062F\u0631\u0633", e.joke),
           n("h2", null, "\u0627\u0644\u0634\u0631\u062D"),
         ),
@@ -1783,6 +1784,7 @@ for g in guesses:
           u,
           n("h1", null, t.title),
           n("p", "hook", t.hook),
+          (window.bmVideoBlock ? window.bmVideoBlock("proj", t.id) : null),
           n("h2", null, "\u0627\u0644\u062E\u0637\u0648\u0627\u062A"),
         ));
       var r = n("ol");

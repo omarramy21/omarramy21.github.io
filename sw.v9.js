@@ -1,8 +1,8 @@
 /* Service worker: offline shell + safe updates. Bump VERSION to force a refresh. */
-const VERSION = 'v10';
+const VERSION = 'v11';
 const CACHE = 'barmegny-' + VERSION;
 const PRECACHE = [
-  '/', '/app.css?v=9', '/app.v2.js?v=9', '/features.v9.js?v=9', '/about.html', '/privacy.html',
+  '/', '/app.css?v=10', '/app.v2.js?v=10', '/features.v9.js?v=10', '/videos.js?v=10', '/about.html', '/privacy.html',
   '/icon.png', '/icon-192.png', '/icon-512.png', '/manifest.webmanifest'
 ];
 

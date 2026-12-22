@@ -2298,6 +2298,7 @@
     { n: "البيسين", i: "🏊" },
     { n: "الاستوديو", i: "🎬" },
     { n: "برج الطربوش", i: "🎩" },
+    { n: "أوضة السينما", i: "🎥" },
     { n: "بيت الأحلام", i: "🏰" }
   ];
   F8.ROOMS = ROOMS;
@@ -2331,7 +2332,8 @@
       cell = 64,
       pad = 6,
       w = n * cell + pad * 2,
-      bodyH = n * cell + pad * 2;
+      rows = Math.ceil(ROOMS.length / n),
+      bodyH = rows * cell + pad * 2;
     var ns = "http://www.w3.org/2000/svg";
     var svg = document.createElementNS(ns, "svg");
     svg.setAttribute("viewBox", "0 0 " + w + " " + (bodyH + 54));
