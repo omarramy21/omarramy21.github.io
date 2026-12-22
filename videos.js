@@ -21,11 +21,20 @@ window.LESSON_VIDEOS = {
   "py:3": { url: "https://omarramy21.github.io/videos/py-3.mp4", poster: "https://omarramy21.github.io/videos/py-3.jpg", sec: 45, w: 1080, h: 1920 },
   "py:4": { url: "https://omarramy21.github.io/videos/py-4.mp4", poster: "https://omarramy21.github.io/videos/py-4.jpg", sec: 41, w: 1080, h: 1920 },
   "py:5": { url: "https://omarramy21.github.io/videos/py-5.mp4", poster: "https://omarramy21.github.io/videos/py-5.jpg", sec: 41, w: 1080, h: 1920 },
+  "py:6": { url: "https://omarramy21.github.io/videos/py-6.mp4", poster: "https://omarramy21.github.io/videos/py-6.jpg", sec: 38, w: 1080, h: 1920 },
+  "py:7": { url: "https://omarramy21.github.io/videos/py-7.mp4", poster: "https://omarramy21.github.io/videos/py-7.jpg", sec: 40, w: 1080, h: 1920 },
+  "py:8": { url: "https://omarramy21.github.io/videos/py-8.mp4", poster: "https://omarramy21.github.io/videos/py-8.jpg", sec: 40, w: 1080, h: 1920 },
+  "js:1": { url: "https://omarramy21.github.io/videos/js-1.mp4", poster: "https://omarramy21.github.io/videos/js-1.jpg", sec: 38, w: 1080, h: 1920 },
+  "js:2": { url: "https://omarramy21.github.io/videos/js-2.mp4", poster: "https://omarramy21.github.io/videos/js-2.jpg", sec: 35, w: 1080, h: 1920 },
+  "js:3": { url: "https://omarramy21.github.io/videos/js-3.mp4", poster: "https://omarramy21.github.io/videos/js-3.jpg", sec: 34, w: 1080, h: 1920 },
   "html:1": { url: "https://omarramy21.github.io/videos/html-1.mp4", poster: "https://omarramy21.github.io/videos/html-1.jpg", sec: 42, w: 1080, h: 1920 },
   "html:2": { url: "https://omarramy21.github.io/videos/html-2.mp4", poster: "https://omarramy21.github.io/videos/html-2.jpg", sec: 35, w: 1080, h: 1920 },
   "html:3": { url: "https://omarramy21.github.io/videos/html-3.mp4", poster: "https://omarramy21.github.io/videos/html-3.jpg", sec: 36, w: 1080, h: 1920 },
   "css:1": { url: "https://omarramy21.github.io/videos/css-1.mp4", poster: "https://omarramy21.github.io/videos/css-1.jpg", sec: 33, w: 1080, h: 1920 },
   "css:2": { url: "https://omarramy21.github.io/videos/css-2.mp4", poster: "https://omarramy21.github.io/videos/css-2.jpg", sec: 37, w: 1080, h: 1920 },
+  "css:3": { url: "https://omarramy21.github.io/videos/css-3.mp4", poster: "https://omarramy21.github.io/videos/css-3.jpg", sec: 36, w: 1080, h: 1920 },
+  "proj:calc": { url: "https://omarramy21.github.io/videos/proj-calc.mp4", poster: "https://omarramy21.github.io/videos/proj-calc.jpg", sec: 37, w: 1080, h: 1920 },
+  "proj:guess": { url: "https://omarramy21.github.io/videos/proj-guess.mp4", poster: "https://omarramy21.github.io/videos/proj-guess.jpg", sec: 33, w: 1080, h: 1920 }
 };
 
 (function () {
