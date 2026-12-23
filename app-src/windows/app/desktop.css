@@ -1,0 +1,75 @@
+/* برمجني وفرجني — تحسينات نسخة الويندوز */
+
+html,
+body {
+  background: #10213f;
+}
+
+/* على شاشة اللاب توب نستغل العرض بدل الشكل الضيق بتاع الموبايل */
+@media (min-width: 980px) {
+  .bm-main {
+    max-width: 940px;
+    font-size: 19px;
+    padding: 26px 30px 44px;
+  }
+  .bm-foot {
+    max-width: 940px;
+    padding-bottom: 40px;
+  }
+  .edta,
+  .edout {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+}
+
+@media (min-width: 1400px) {
+  .bm-main,
+  .bm-foot {
+    max-width: 1080px;
+  }
+}
+
+/* سكرول بار بالهوية بدل الافتراضي */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #10213f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a4573;
+  border-radius: 8px;
+  border: 2px solid #10213f;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3c5d92;
+}
+
+::selection {
+  background: #ffc928;
+  color: #10213f;
+}
+
+/* علامة النسخة */
+.bm-desk-chip {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: #6f86b3;
+  letter-spacing: 0.2px;
+}
+
+@media print {
+  .bm-foot,
+  .bm-desk-chip {
+    display: none !important;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+}

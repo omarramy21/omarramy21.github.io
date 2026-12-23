@@ -1,0 +1,40 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.omar.barmegny'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.omar.barmegny"
+        minSdk 24
+        targetSdk 34
+        versionCode 10
+        versionName "3.7"
+    }
+
+    buildFeatures { buildConfig true }
+
+    signingConfigs {
+        release {
+            storeFile file(System.getenv("BM_KEYSTORE") ?: "keystore/barmegny.jks")
+            storePassword System.getenv("BM_STOREPASS")
+            keyAlias System.getenv("BM_KEYALIAS") ?: "barmegny"
+            keyPassword System.getenv("BM_KEYPASS")
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint { abortOnError false }
+}
